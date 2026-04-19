@@ -35,3 +35,11 @@ npm-debug.log*
 *.tmp
 *.temp
 temp/
+
+# 软著相关（禁止上传）
+*软著*
+*copyright*
+*软件著作权*
+*.doc
+*.docx
+软著申请/
