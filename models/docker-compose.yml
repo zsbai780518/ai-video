@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  happyhorse:
+    image: happyhorseai/happyhorse:latest
+    container_name: happyhorse
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./models:/models
+      - ./output:/output
+    environment:
+      - HAPPYHORSE_MODEL_PATH=/models/happyhorse-base
+      - HAPPYHORSE_API_KEY=your_api_key
+      - HAPPYHORSE_BATCH_SIZE=4
+      - HAPPYHORSE_PRECISION=fp16
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+    
+  redis:
+    image: redis:7-alpine
+    container_name: ai-video-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+    
+  mysql:
+    image: mysql:8.0
+    container_name: ai-video-mysql
+    ports:
+      - "3306:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_DATABASE=ai_video
+      - MYSQL_USER=ai_video
+      - MYSQL_PASSWORD=ai_video
+    volumes:
+      - mysql-data:/var/lib/mysql
+    restart: unless-stopped
+
+volumes:
+  redis-data:
+  mysql-data:

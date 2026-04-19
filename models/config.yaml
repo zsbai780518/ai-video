@@ -1,0 +1,42 @@
+# happyhorse 模型配置
+
+model:
+  name: happyhorse-base
+  version: 1.0.0
+  path: /models/happyhorse-base
+  
+api:
+  port: 8080
+  host: 0.0.0.0
+  key: ${HAPPYHORSE_API_KEY}
+  
+inference:
+  precision: fp16
+  batch_size: 4
+  max_duration: 30  # 秒
+  default_resolution: 720p
+  
+styles:
+  - id: realistic
+    name: 写实
+    model: happyhorse-realistic
+  - id: anime
+    name: 动漫
+    model: happyhorse-anime
+  - id: cinematic
+    name: 电影感
+    model: happyhorse-cinematic
+  - id: fresh
+    name: 清新
+    model: happyhorse-fresh
+    
+resources:
+  gpu_memory: 12  # GB
+  system_memory: 32  # GB
+  storage: 100  # GB
+  
+output:
+  format: mp4
+  codec: h264
+  fps: 30
+  audio: true

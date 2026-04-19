@@ -1,0 +1,10 @@
+# 模型文件存储目录
+
+请将 happyhorse 模型文件下载到此目录：
+- happyhorse-base/
+- happyhorse-anime/
+- happyhorse-realistic/
+
+模型下载地址：
+- HuggingFace: https://huggingface.co/happyhorse
+- 官方 GitHub: https://github.com/happyhorseai/happyhorse
